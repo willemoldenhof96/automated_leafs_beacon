@@ -29,7 +29,7 @@ def get_leafs_game():
 			return game
 		
 	return None
-		
+
 		
 if __name__ == "__main__":
 	game = get_leafs_game()
@@ -38,5 +38,3 @@ if __name__ == "__main__":
 		print(json.dumps(game, indent=4))
 	else:
 		print("No Leafs games right now.")
-		
-		

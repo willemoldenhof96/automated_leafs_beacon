@@ -5,6 +5,7 @@ from nhl_service import get_leafs_game
 from goal_detector import GoalDetector
 from beacon_service import BeaconService
 from polling_service import PollingService
+from notification_service import NotificationService
 
 logging.basicConfig(
     level=logging.INFO,
@@ -18,6 +19,7 @@ def main():
     detector = GoalDetector()
     beacon = BeaconService()
     polling = PollingService()
+    notification_service = NotificationService()
 
     logger.info("Leafs Goal Beacon service started")
 
@@ -42,6 +44,7 @@ def main():
 
                 if detector.detect_goal(game):
                     logger.info("LEAFS GOAL! Activate beacon!")
+                    notification_service.show_goal_notification()
                     beacon.activate()
 
             interval = polling.get_poll_interval(game)
